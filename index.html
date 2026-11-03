@@ -6,7 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Interface Professeur - POM Musique</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src https://raw.githubusercontent.com 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval';">
+
+
+<script
+  type="text/javascript"
+  src="https://www.dropbox.com/static/api/2/dropins.js"
+  id="dropboxjs"
+  data-app-key="kln6y6xzac0i1fu">
+</script>
+
+
+
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src https://raw.githubusercontent.com 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.dropbox.com; frame-src https://www.dropbox.com;">
 
   <!-- Lien vers le manifest PWA -->
   <link rel="manifest" href="manifest.json">
@@ -324,14 +336,18 @@ th { background-color: #f0f0f0; }
     width: 260px;
     height: calc(100% - 50px);
 
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-      
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+
+
+
     transition: left 0.3s;
     z-index: 1000;
   }
+
   .sidebar.open { left: 0; }
   .content, .main-content { padding-top: 60px; }
+
 
 
 
@@ -1655,6 +1671,550 @@ select {
 
 
 
+
+/* ============================= */
+/* BIBLIOTHÈQUE DE PARTITIONS */
+/* ============================= */
+
+#bibliothequePartitions {
+  padding-bottom: 20px;
+}
+
+
+/* Recherche */
+
+#bibliothequePartitions input {
+  height: 42px;
+  padding: 8px 14px;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#bibliothequePartitions input:focus {
+  border-color: #aaa;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.035);
+}
+
+
+/* Résultats */
+
+#resultatsPartitions {
+  gap: 6px !important;
+}
+
+
+/* Bloc morceau */
+
+#resultatsPartitions > div {
+  border: 1px solid #e5e5e5 !important;
+  border-left: 3px solid #f2c94c !important;
+  border-radius: 8px !important;
+  background: #fff;
+  box-shadow: none;
+}
+
+
+/* En-tête */
+
+#resultatsPartitions > div > div:first-child {
+  padding: 11px 13px !important;
+  background: #fff !important;
+  transition: background 0.15s;
+}
+
+#resultatsPartitions > div > div:first-child:hover {
+  background: #fafafa !important;
+}
+
+
+/* Titre */
+
+#resultatsPartitions > div > div:first-child > div > div {
+  line-height: 1.35;
+}
+
+/* Nombre de partitions */
+
+#resultatsPartitions strong + span {
+  font-size: 11px !important;
+  font-weight: 400;
+  color: #999 !important;
+}
+
+
+/* Contenu */
+
+#resultatsPartitions > div > div:nth-child(2) {
+  padding: 4px 12px 7px 30px !important;
+  background: #fff !important;
+}
+
+
+/* Ligne fichier */
+
+#resultatsPartitions > div > div:nth-child(2) > div {
+  padding: 8px 0 !important;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+#resultatsPartitions > div > div:nth-child(2) > div:last-child {
+  border-bottom: none;
+}
+
+
+/* Nom fichier */
+
+#resultatsPartitions > div > div:nth-child(2) span {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+
+/* Boutons */
+
+#resultatsPartitions button {
+  border: 1px solid #e6c64a;
+  border-radius: 6px;
+  background: #fdf7dc;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#resultatsPartitions button:hover {
+  background: #f7edb8;
+  border-color: #d8b92f;
+}
+
+#resultatsPartitions button:active {
+  transform: scale(0.97);
+}
+
+
+
+
+
+
+
+
+
+/* ============================= */
+/* LOCATION INSTRUMENTS */
+/* ============================= */
+
+#locationInstruments {
+  max-width: 850px;
+}
+
+.location-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 20px;
+  border-left: 4px solid #ffb629;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.location-card-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.location-field {
+  margin-bottom: 16px;
+}
+
+.location-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.location-field select,
+.location-field input,
+.location-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fff;
+}
+
+.location-field textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.location-field select:disabled {
+  background: #eee;
+  color: #888;
+}
+
+.location-warning {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b26a00;
+}
+
+.location-submit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #ffb629;
+  color: #000;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.location-submit:hover {
+  background: #f39c12;
+}
+
+
+
+
+/* ============================= */
+/* SUIVI DES LOCATIONS */
+/* ============================= */
+
+.location-suivi-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-left: 4px solid #ffb629;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.location-suivi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.location-suivi-instrument {
+  font-size: 18px;
+  font-weight: 700;
+  color: #222;
+}
+
+.location-suivi-eleve {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.location-suivi-info {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.location-badge {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.location-badge-attente {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.location-badge-accepte {
+  background: #d4edda;
+  color: #155724;
+}
+
+.location-attente-message {
+  margin-top: 14px;
+  padding: 9px 11px;
+  background: #fff8e5;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #856404;
+}
+
+.location-restituer-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #ffb629;
+  color: #000;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.location-restituer-btn:hover {
+  background: #f39c12;
+}
+
+.location-retour-form {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #ddd;
+}
+
+.location-retour-form.ouvert {
+  display: block;
+}
+
+.location-retour-form label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.location-retour-form input,
+.location-retour-form select,
+.location-retour-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.location-confirmer-retour {
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #27ae60;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+
+
+#listeLocations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.location-suivi-card {
+  margin-bottom: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Mode sombre */
+
+body.dark-theme .location-suivi-card {
+  background: #2a2a2a;
+  border-color: #444;
+  border-left-color: #ffb629;
+}
+
+body.dark-theme .location-suivi-instrument,
+body.dark-theme .location-suivi-eleve {
+  color: #eee;
+}
+
+body.dark-theme .location-suivi-info {
+  color: #ccc;
+}
+
+body.dark-theme .location-retour-form {
+  border-color: #555;
+}
+
+body.dark-theme .location-retour-form input,
+body.dark-theme .location-retour-form select,
+body.dark-theme .location-retour-form textarea {
+  background: #333;
+  color: #eee;
+  border-color: #555;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* MODE SOMBRE */
+
+body.dark-theme .location-card {
+  background: #2a2a2a;
+  color: #eee;
+}
+
+body.dark-theme .location-card-title,
+body.dark-theme .location-field label {
+  color: #eee;
+}
+
+body.dark-theme .location-field select,
+body.dark-theme .location-field input,
+body.dark-theme .location-field textarea {
+  background: #333;
+  color: #eee;
+  border-color: #555;
+}
+
+body.dark-theme .location-field select:disabled {
+  background: #222;
+  color: #888;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+  #locationInstruments {
+    width: 100%;
+  }
+
+  .location-card {
+    padding: 16px;
+    margin-top: 15px;
+  }
+
+  .location-field select,
+  .location-field input,
+  .location-field textarea {
+    font-size: 16px;
+  }
+
+}
+
+
+
+/* Onglets Location instruments */
+
+.location-tabs {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+.location-tab {
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #eee;
+  color: #333;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.location-tab:hover {
+  background: #ddd;
+}
+
+.location-tab.active {
+  background: #ffb629;
+  border-color: #ffb629;
+  color: #000;
+}
+
+.location-empty {
+  color: #777;
+  font-style: italic;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+  .location-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .location-tab {
+    flex: 1;
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Mode sombre */
+
+body.dark-theme .location-tab {
+  background: #444;
+  color: #eee;
+  border-color: #555;
+}
+
+body.dark-theme .location-tab.active {
+  background: #ffb629;
+  color: #000;
+  border-color: #ffb629;
+}
+
+
+
+
+
+
+
+
+
+
+
 </style>
 
 
@@ -1684,16 +2244,69 @@ select {
 
 
 <div class="sidebar">
-<img src="https://raw.githubusercontent.com/sebgohier/pommusique/refs/heads/main/Logo%20Pom%20Musique%20noir.png" alt="Logo POM Musique">
-<div class="menu-item" onclick="showSection('sectionRepertoire')">📁 <span>Répertoire élèves</span></div>
-<div class="menu-item" onclick="showSection('planning')">📅 <span>Planning</span></div>
-<div class="menu-item" onclick="showSection('heuresSup')">⏰ <span>Heures supplémentaires</span></div>
-<div class="menu-item" onclick="showSection('absences')">📝 <span>Absences</span></div>
-<div class="menu-item" onclick="showSection('fraisdeplacement')">⛽ <span>Frais de déplacement</span></div>
-<div class="menu-item" onclick="showSection('partitions')">🎼 <span>Partitions</span></div>
-<div class="menu-item" onclick="showSection('contacts')">📞 <span>Contacts</span></div>
-<div class="menu-item" onclick="showSection('documentsUtiles')">📑 <span>Documents utiles</span></div>
-<div class="menu-item" onclick="showSection('evenements')">🎤 <span>Évènements</span></div>
+
+  <img src="https://raw.githubusercontent.com/sebgohier/pommusique/refs/heads/main/Logo%20Pom%20Musique%20noir.png" alt="Logo POM Musique">
+
+  <div class="menu-item" onclick="showSection('sectionRepertoire')">
+    📁 <span>Répertoire élèves</span>
+  </div>
+
+  <div class="menu-item" onclick="showSection('planning')">
+    📅 <span>Planning</span>
+  </div>
+
+  <div class="menu-item" onclick="showSection('locationInstruments')">
+    🎷 <span>Location instruments</span>
+  </div>
+
+
+  <div class="menu-item" onclick="showSection('partitions')">
+    🎼 <span>Partitions</span>
+  </div>
+
+
+  <div class="menu-item" onclick="showSection('evenements')">
+    🎤 <span>Évènements</span>
+  </div>
+
+  <div class="menu-item" onclick="showSection('bibliothequePartitions')">
+    📚 <span>Bibliothèque de partitions</span>
+  </div>
+
+  <!-- Suivi administratif -->
+  <div class="menu-item" onclick="toggleMenuAdmin()">
+    ⚙️ <span>Suivi administratif</span>
+    <span id="adminArrow" style="margin-left:auto;">▾</span>
+  </div>
+
+  <div id="adminSubmenu" style="display:none; width:90%;">
+
+    <div class="menu-item" onclick="showSection('heuresSup')">
+      ⏰ <span>Heures supplémentaires</span>
+    </div>
+
+    <div class="menu-item" onclick="showSection('absences')">
+      📝 <span>Absences</span>
+    </div>
+
+    <div class="menu-item" onclick="showSection('fraisdeplacement')">
+      ⛽ <span>Frais de déplacement</span>
+    </div>
+
+    <div class="menu-item" onclick="showSection('documentsUtiles')">
+      📑 <span>Documents utiles</span>
+    </div>
+
+ <div class="menu-item" onclick="showSection('contacts')">
+    📞 <span>Contacts</span>
+  </div>
+
+
+  </div>
+
+
+
+
 </div>
 
 <div class="content">
@@ -1811,6 +2424,193 @@ select {
 
  </div>
   </div>
+
+
+
+
+
+
+<!-- ============================= -->
+<!-- SECTION LOCATION INSTRUMENTS -->
+<!-- ============================= -->
+
+<div class="section" id="locationInstruments">
+
+  <h2>🎷 Location instruments</h2>
+
+<div class="location-tabs">
+
+  <button
+    type="button"
+    class="location-tab active"
+    onclick="afficherOngletLocation('nouvelle', this)">
+    ➕ Nouvelle location
+  </button>
+
+  <button
+    type="button"
+    class="location-tab"
+    onclick="afficherOngletLocation('suivi', this)">
+    📋 Suivi des locations
+  </button>
+
+</div>
+
+
+<div id="locationNouvelle">
+
+
+
+  <div class="location-card">
+
+    <div class="location-card-title">
+      Nouvelle location
+    </div>
+
+    <!-- Élève -->
+    <div class="location-field">
+      <label for="locationEleve">Élève</label>
+      <select id="locationEleve">
+        <option value="">-- Sélectionner un élève --</option>
+      </select>
+    </div>
+
+<div class="location-field" id="locationResponsableBloc" style="display:none;">
+
+  <label>Responsable légal</label>
+
+  <div id="locationResponsable"></div>
+
+  <div
+    id="locationEmailResponsable"
+    style="font-size:13px; color:#777; margin-top:4px;">
+  </div>
+
+</div>
+
+
+
+
+    <!-- Instrument -->
+    <div class="location-field">
+      <label for="locationInstrument">Instrument</label>
+      <select id="locationInstrument">
+        <option value="">-- Sélectionner un instrument --</option>
+      </select>
+    </div>
+
+    <!-- Marque -->
+    <div class="location-field">
+      <label for="locationMarque">Marque</label>
+      <select id="locationMarque" disabled>
+        <option value="">-- Sélectionner une marque --</option>
+      </select>
+    </div>
+
+    <!-- Modèle -->
+    <div class="location-field">
+      <label for="locationModele">Modèle</label>
+      <select id="locationModele" disabled>
+        <option value="">-- Sélectionner un modèle --</option>
+      </select>
+    </div>
+
+    <!-- Numéro de série -->
+    <div class="location-field">
+      <label for="locationSerie">N° de série</label>
+      <select id="locationSerie" disabled>
+        <option value="">-- Sélectionner le numéro de série --</option>
+      </select>
+    </div>
+
+    <!-- Numéro de série manuel -->
+    <div class="location-field" id="locationSerieManuelBloc" style="display:none;">
+      <label for="locationSerieManuel">
+        N° de série constaté sur l'instrument
+      </label>
+
+      <input
+        type="text"
+        id="locationSerieManuel"
+        placeholder="Saisir le numéro présent sur l'instrument"
+      >
+
+      <div class="location-warning">
+        ⚠️ Le numéro indiqué sera enregistré pour vérification du parc.
+      </div>
+    </div>
+
+    <!-- État -->
+    <div class="location-field">
+      <label for="locationEtat">État lors de la remise</label>
+      <select id="locationEtat">
+        <option value="">-- Sélectionner --</option>
+        <option value="Très bon état">Très bon état</option>
+        <option value="Bon état">Bon état</option>
+        <option value="État correct">État correct</option>
+        <option value="À signaler">À signaler</option>
+      </select>
+    </div>
+
+    <!-- Accessoires -->
+    <div class="location-field">
+      <label for="locationRemarques">Accessoires / remarques</label>
+      <textarea
+        id="locationRemarques"
+        rows="3"
+        placeholder="Étui, bec, accessoires, défaut constaté..."
+      ></textarea>
+    </div>
+
+    <!-- Date -->
+    <div class="location-field">
+      <label for="locationDateRemise">Date de remise</label>
+      <input type="date" id="locationDateRemise">
+    </div>
+
+    <button
+  type="button"
+  class="location-submit"
+  id="locationEnregistrer">
+  Enregistrer la location
+</button>
+
+  </div>
+
+</div>
+
+
+
+<div id="locationSuivi" style="display:none;">
+
+  <div class="location-card">
+
+    <div class="location-card-title">
+      Suivi des locations
+    </div>
+
+    <div id="listeLocations">
+      <p class="location-empty">
+        Aucune location à afficher.
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2155,6 +2955,122 @@ select {
 
 
 
+<!-- Section Bibliothèque de partitions -->
+
+<section id="bibliothequePartitions" class="section" style="display:none;">
+
+  <div class="location-card" style="
+    text-align:center;
+    padding:40px 25px;
+    margin-top:20px;
+  ">
+
+    <div style="
+      font-size:42px;
+      margin-bottom:15px;
+    ">
+      📚
+    </div>
+
+    <div style="
+      font-size:22px;
+      font-weight:700;
+      margin-bottom:10px;
+    ">
+      Bibliothèque de partitions
+    </div>
+
+    <div style="
+      font-size:15px;
+      color:#777;
+      line-height:1.5;
+    ">
+      Cette rubrique est actuellement en construction.<br>
+      La bibliothèque de partitions sera bientôt disponible.
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+<!-- Section Lecteur PDF -->
+
+<section id="lecteurPartition" class="section" style="display:none;">
+
+  <div style="
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+  ">
+
+    <button
+      id="retourBibliotheque"
+      style="
+        padding:7px 12px;
+        border:1px solid #ddd;
+        border-radius:6px;
+        background:#fff;
+        cursor:pointer;
+        font-size:14px;
+      "
+    >
+      ← Retour
+    </button>
+
+    <div id="titreLecteurPartition" style="
+      font-size:15px;
+      font-weight:500;
+      min-width:0;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    ">
+    </div>
+
+  </div>
+
+
+  <div style="
+    width:100%;
+    height:calc(100vh - 120px);
+    min-height:500px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    overflow:hidden;
+    background:#f5f5f5;
+  ">
+
+ <div
+  id="dropboxViewer"
+  style="
+    width:100%;
+    height:100%;
+  ">
+</div>
+
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
 
 <!-- Envoi en cours frais de déplacement -->
 
@@ -2303,6 +3219,7 @@ select {
 
 
 <script>
+
 // ================================
 // GLOBAL CONSTANTS
 // ================================
@@ -2337,6 +3254,17 @@ const profMap = {
   "Valérie LOPEZ": "Valérie",
   "Vincent DESGRIPPES": "Vincent"
 };
+
+
+
+
+// ================================
+// adresse web app location instruments
+// ================================
+
+
+const LOCATION_API_URL =
+  "https://script.google.com/macros/s/AKfycbwBtfvmLaU7jzjeArCbCgDNJCiLEPjPooCr_ikPoW9ZFbF_fbB8vngv_JnRXHkUIHpzhw/exec";
 
 
 
@@ -2389,6 +3317,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if(section === "contacts") {
     loadContacts();
 }
+
+if(section === "locationInstruments") {
+  chargerElevesLocation();
+  chargerParcLocation();
+}
+
+
+
     document.getElementById('profSelectorWrapper').style.display = (section === 'accueil') ? 'block' : 'none';
     if (window.innerWidth < 768) document.querySelector(".sidebar").classList.remove("open");
   };
@@ -3345,7 +4281,7 @@ const trajetsRecurrents = {
   "Lorène RENAUD": { itineraire: "Epaney → Moult → Epaney", km: 44, motif: "Admin." },
   "Sébastien GOHIER": { itineraire: "Chicheboville → Moult → Chicheboville", km: 13, motif: "Cours" },
   "Valérie LOPEZ": { itineraire: "Graye sur mer → Moult → Graye sur mer", km: 74, motif: "Cours" },
-  "Vincent DESGRIPPES": { itineraire: "Janville → Argences → Janville", km: 10, motif: "Cours" }
+  "Vincent DESGRIPPES": { itineraire: "Janville → Moult → Janville", km: 14, motif: "Cours" }
 };
 
 
@@ -3931,7 +4867,1525 @@ data.forEach(contact => {
 
 
 
+
+
+// =================================
+// LOCATION INSTRUMENTS
+// =================================
+
+
+// -----------------------------
+// Chargement des élèves du professeur
+// -----------------------------
+
+async function chargerElevesLocation() {
+
+  const selectEleve = document.getElementById("locationEleve");
+
+  const profAffiche =
+    document.getElementById("selectProfGlobal").value;
+
+  const prof = profMap[profAffiche];
+
+  selectEleve.innerHTML =
+    '<option value="">-- Chargement des élèves... --</option>';
+
+  try {
+
+    const url =
+      LOCATION_API_URL +
+      "?action=eleves&profName=" +
+      encodeURIComponent(prof);
+
+    const response = await fetch(url);
+    const eleves = await response.json();
+
+    if (eleves.error) {
+      throw new Error(eleves.error);
+    }
+
+    selectEleve.innerHTML =
+      '<option value="">-- Sélectionner un élève --</option>';
+
+    eleves.forEach((eleve, index) => {
+
+      const option = document.createElement("option");
+
+      option.value = index;
+      option.textContent = eleve.Nom;
+
+      selectEleve.appendChild(option);
+    });
+
+    // Conservation des informations complètes :
+    // nom, téléphone, email et tuteur
+    window.elevesLocation = eleves;
+
+  } catch (err) {
+
+    console.error(
+      "Erreur chargement élèves Location instruments :",
+      err
+    );
+
+    selectEleve.innerHTML =
+      '<option value="">-- Erreur de chargement --</option>';
+  }
+}
+
+
+
+
+// -----------------------------
+// Affichage du responsable légal
+// -----------------------------
+
+document.getElementById("locationEleve").addEventListener("change", function() {
+
+  const bloc = document.getElementById("locationResponsableBloc");
+  const responsable = document.getElementById("locationResponsable");
+  const email = document.getElementById("locationEmailResponsable");
+
+  if (this.value === "") {
+    bloc.style.display = "none";
+    responsable.textContent = "";
+    email.textContent = "";
+    return;
+  }
+
+  const eleve = window.elevesLocation[this.value];
+
+  responsable.textContent =
+    eleve.Tuteur || "Non renseigné";
+
+  email.textContent =
+    eleve.Email ? "✉️ " + eleve.Email : "Email non renseigné";
+
+  bloc.style.display = "block";
+});
+
+
+
+
+
+// -----------------------------
+// Chargement du parc disponible
+// -----------------------------
+
+async function chargerParcLocation() {
+
+  const selectInstrument =
+    document.getElementById("locationInstrument");
+
+  selectInstrument.innerHTML =
+    '<option value="">-- Chargement des instruments... --</option>';
+
+  try {
+
+    const url =
+      LOCATION_API_URL +
+      "?action=parc";
+
+    const response = await fetch(url);
+    const parc = await response.json();
+
+    if (parc.error) {
+      throw new Error(parc.error);
+    }
+
+    // On conserve tout le parc disponible en mémoire
+    window.parcLocation = parc;
+
+    // Liste des types d'instruments sans doublons
+    const instruments = [
+      ...new Set(
+        parc
+          .map(item => item.Instrument)
+          .filter(Boolean)
+      )
+    ].sort();
+
+    selectInstrument.innerHTML =
+      '<option value="">-- Sélectionner un instrument --</option>';
+
+    instruments.forEach(instrument => {
+      const option = document.createElement("option");
+      option.value = instrument;
+      option.textContent = instrument;
+      selectInstrument.appendChild(option);
+    });
+
+  } catch (err) {
+
+    console.error(
+      "Erreur chargement parc Location instruments :",
+      err
+    );
+
+    selectInstrument.innerHTML =
+      '<option value="">-- Erreur de chargement --</option>';
+  }
+}
+
+
+// -----------------------------
+// Choix de l'instrument → Marques disponibles
+// -----------------------------
+
+document.getElementById("locationInstrument").addEventListener("change", function() {
+
+  const instrumentChoisi = this.value;
+
+  const selectMarque =
+    document.getElementById("locationMarque");
+
+ // Remise à zéro
+selectMarque.innerHTML =
+  '<option value="">-- Sélectionner une marque --</option>';
+
+selectMarque.disabled = true;
+
+if (!instrumentChoisi) {
+  return;
+}
+
+selectMarque.disabled = false;
+
+  // On garde uniquement les instruments du type choisi
+  const instrumentsCorrespondants =
+    window.parcLocation.filter(item =>
+      item.Instrument === instrumentChoisi
+    );
+
+  // Marques sans doublons
+  const marques = [
+    ...new Set(
+      instrumentsCorrespondants
+        .map(item => item.Marque)
+        .filter(Boolean)
+    )
+  ].sort();
+
+  // Remplissage du menu Marque
+  marques.forEach(marque => {
+
+    const option = document.createElement("option");
+
+    option.value = marque;
+    option.textContent = marque;
+
+    selectMarque.appendChild(option);
+  });
+
+});
+
+
+// -----------------------------
+// Choix de la marque → Modèles disponibles
+// -----------------------------
+
+document.getElementById("locationMarque").addEventListener("change", function() {
+
+  const instrumentChoisi =
+    document.getElementById("locationInstrument").value;
+
+  const marqueChoisie = this.value;
+
+  const selectModele =
+    document.getElementById("locationModele");
+
+  // Remise à zéro
+  selectModele.innerHTML =
+    '<option value="">-- Sélectionner un modèle --</option>';
+
+  selectModele.disabled = true;
+
+  if (!instrumentChoisi || !marqueChoisie) {
+    return;
+  }
+
+  // On garde uniquement l'instrument et la marque choisis
+  const instrumentsCorrespondants =
+    window.parcLocation.filter(item =>
+      item.Instrument === instrumentChoisi &&
+      item.Marque === marqueChoisie
+    );
+
+  // Modèles sans doublons
+  const modeles = [
+    ...new Set(
+      instrumentsCorrespondants
+        .map(item => item.Modele)
+        .filter(Boolean)
+    )
+  ].sort();
+
+  // Remplissage du menu Modèle
+  modeles.forEach(modele => {
+
+    const option = document.createElement("option");
+
+    option.value = modele;
+    option.textContent = modele;
+
+    selectModele.appendChild(option);
+  });
+
+  selectModele.disabled = false;
+
+});
+
+
+// -----------------------------
+// Choix du modèle → Numéros de série disponibles
+// -----------------------------
+
+document.getElementById("locationModele").addEventListener("change", function() {
+
+  const instrumentChoisi =
+    document.getElementById("locationInstrument").value;
+
+  const marqueChoisie =
+    document.getElementById("locationMarque").value;
+
+  const modeleChoisi = this.value;
+
+  const selectSerie =
+    document.getElementById("locationSerie");
+
+  const blocSerieManuel =
+    document.getElementById("locationSerieManuelBloc");
+
+  // Remise à zéro
+  selectSerie.innerHTML =
+    '<option value="">-- Sélectionner le numéro de série --</option>';
+
+  selectSerie.disabled = true;
+
+  blocSerieManuel.style.display = "none";
+
+  if (!instrumentChoisi || !marqueChoisie || !modeleChoisi) {
+    return;
+  }
+
+  // Instruments correspondant exactement au choix
+  const instrumentsCorrespondants =
+    window.parcLocation.filter(item =>
+      item.Instrument === instrumentChoisi &&
+      item.Marque === marqueChoisie &&
+      item.Modele === modeleChoisi
+    );
+
+  // Numéros de série disponibles
+  instrumentsCorrespondants.forEach(item => {
+
+    const option = document.createElement("option");
+
+    option.value = item.NumeroSerie;
+    option.textContent = item.NumeroSerie;
+
+    selectSerie.appendChild(option);
+  });
+
+  // Cas où le numéro présent physiquement
+  // ne correspond pas au numéro répertorié
+  const optionManuel = document.createElement("option");
+
+  optionManuel.value = "__MANUEL__";
+  optionManuel.textContent =
+    "⚠️ Numéro différent / non répertorié";
+
+  selectSerie.appendChild(optionManuel);
+
+  selectSerie.disabled = false;
+
+});
+
+
+
+// -----------------------------
+// Numéro de série différent / non répertorié
+// -----------------------------
+
+document.getElementById("locationSerie").addEventListener("change", function() {
+
+  const blocSerieManuel =
+    document.getElementById("locationSerieManuelBloc");
+
+  const champSerieManuel =
+    document.getElementById("locationSerieManuel");
+
+  if (this.value === "__MANUEL__") {
+
+    blocSerieManuel.style.display = "block";
+    champSerieManuel.value = "";
+
+  } else {
+
+    blocSerieManuel.style.display = "none";
+    champSerieManuel.value = "";
+
+  }
+
+});
+
+
+// -----------------------------
+// Préparation de l'enregistrement
+// -----------------------------
+
+document.getElementById("locationEnregistrer").addEventListener("click", async function() {
+
+  // Professeur
+  const profAffiche =
+    document.getElementById("selectProfGlobal").value;
+
+  const professeur = profMap[profAffiche];
+
+
+  // Élève sélectionné
+  const selectEleve =
+    document.getElementById("locationEleve");
+
+  if (selectEleve.value === "") {
+    alert("Veuillez sélectionner un élève.");
+    return;
+  }
+
+  const eleve =
+    window.elevesLocation[selectEleve.value];
+
+
+  // Instrument
+  const instrument =
+    document.getElementById("locationInstrument").value;
+
+  const marque =
+    document.getElementById("locationMarque").value;
+
+  const modele =
+    document.getElementById("locationModele").value;
+
+  const serieSelectionnee =
+    document.getElementById("locationSerie").value;
+
+
+  // Numéro de série
+  let numeroSerie = serieSelectionnee;
+
+  if (serieSelectionnee === "__MANUEL__") {
+
+    numeroSerie =
+      document.getElementById("locationSerieManuel")
+        .value
+        .trim();
+
+  }
+
+
+  // État / remarques / date
+  const etatRemise =
+    document.getElementById("locationEtat").value;
+
+  const remarques =
+    document.getElementById("locationRemarques").value.trim();
+
+  const dateRemise =
+    document.getElementById("locationDateRemise").value;
+
+
+  // Vérification des champs obligatoires
+  if (!instrument) {
+    alert("Veuillez sélectionner un instrument.");
+    return;
+  }
+
+  if (!marque) {
+    alert("Veuillez sélectionner une marque.");
+    return;
+  }
+
+  if (!modele) {
+    alert("Veuillez sélectionner un modèle.");
+    return;
+  }
+
+  if (!numeroSerie) {
+    alert("Veuillez indiquer le numéro de série.");
+    return;
+  }
+
+  if (!etatRemise) {
+    alert("Veuillez indiquer l'état de l'instrument lors de la remise.");
+    return;
+  }
+
+  if (!dateRemise) {
+    alert("Veuillez indiquer la date de remise.");
+    return;
+  }
+
+
+  // Données prêtes à être enregistrées
+  const location = {
+
+    professeur: professeur,
+
+    eleve: eleve.Nom,
+    email: eleve.Email,
+    telephone: eleve.Telephone,
+    tuteur: eleve.Tuteur,
+
+    instrument: instrument,
+    marque: marque,
+    modele: modele,
+    numeroSerie: numeroSerie,
+
+    etatRemise: etatRemise,
+    remarques: remarques,
+    dateRemise: dateRemise
+
+  };
+
+
+ // -----------------------------
+// Envoi de la location
+// -----------------------------
+
+const bouton = document.getElementById("locationEnregistrer");
+
+bouton.disabled = true;
+bouton.textContent = "Enregistrement...";
+
+try {
+
+  const response = await fetch(LOCATION_API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "enregistrerLocation",
+      location: location
+    })
+  });
+
+  const resultat = await response.json();
+
+  if (!resultat.success) {
+    throw new Error(
+      resultat.error || "Erreur lors de l'enregistrement"
+    );
+  }
+
+  alert(
+    "Location enregistrée avec succès.\n\n" +
+    "N° de contrat : " + resultat.numeroContrat
+  );
+
+} catch (err) {
+
+  console.error(
+    "Erreur enregistrement location :",
+    err
+  );
+
+  alert(
+    "Une erreur est survenue lors de l'enregistrement de la location."
+  );
+
+} finally {
+
+  bouton.disabled = false;
+  bouton.textContent = "Enregistrer la location";
+
+}
+
+});
+
+
+
+
+// =================================
+// SUIVI DES LOCATIONS
+// =================================
+
+async function chargerLocationsEnCours() {
+
+  const conteneur =
+    document.getElementById("listeLocations");
+
+  const profAffiche =
+    document.getElementById("selectProfGlobal").value;
+
+  const prof = profMap[profAffiche];
+
+  if (!prof) {
+    conteneur.innerHTML =
+      '<p class="location-empty">Professeur non sélectionné.</p>';
+    return;
+  }
+
+  conteneur.innerHTML =
+    '<p class="location-empty">Chargement des locations...</p>';
+
+  try {
+
+    const url =
+      LOCATION_API_URL +
+      "?action=locationsEnCours&profName=" +
+      encodeURIComponent(prof);
+
+    const response = await fetch(url);
+    const locations = await response.json();
+
+    if (locations.error) {
+      throw new Error(locations.error);
+    }
+
+    afficherLocationsEnCours(locations);
+
+  } catch (err) {
+
+    console.error(
+      "Erreur chargement suivi locations :",
+      err
+    );
+
+    conteneur.innerHTML =
+      '<p class="location-empty">Erreur lors du chargement des locations.</p>';
+  }
+}
+
+
+// -----------------------------
+// Affichage des cartes
+// -----------------------------
+
+function afficherLocationsEnCours(locations) {
+
+  const conteneur =
+    document.getElementById("listeLocations");
+
+  conteneur.innerHTML = "";
+
+  if (!locations || locations.length === 0) {
+
+    conteneur.innerHTML =
+      '<p class="location-empty">Aucune location en cours.</p>';
+
+    return;
+  }
+
+
+  locations.forEach(location => {
+
+    const carte = document.createElement("div");
+    carte.className = "location-suivi-card";
+
+
+    const estAccepte =
+      location.statut === "Accepté";
+
+    const badgeClasse =
+      estAccepte
+        ? "location-badge-accepte"
+        : "location-badge-attente";
+
+    const badgeTexte =
+      estAccepte
+        ? "Accepté"
+        : "En attente";
+
+
+    const marqueModele = [
+      location.marque,
+      location.modele
+    ]
+      .filter(Boolean)
+      .join(" · ");
+
+
+    carte.innerHTML = `
+
+      <div class="location-suivi-header">
+
+        <div class="location-suivi-instrument">
+          ${echapperHTMLLocation(location.instrument)}
+        </div>
+
+        <span class="location-badge ${badgeClasse}">
+          ${badgeTexte}
+        </span>
+
+      </div>
+
+
+      <div class="location-suivi-eleve">
+        ${echapperHTMLLocation(location.eleve)}
+      </div>
+
+
+      <div class="location-suivi-info">
+
+        ${marqueModele
+          ? echapperHTMLLocation(marqueModele) + "<br>"
+          : ""
+        }
+
+        <strong>N° série :</strong>
+        ${echapperHTMLLocation(location.numeroSerie)}
+        <br>
+
+        <strong>Remis le :</strong>
+        ${echapperHTMLLocation(location.dateRemise)}
+        <br>
+
+        <strong>État :</strong>
+        ${echapperHTMLLocation(location.etatRemise)}
+
+      </div>
+
+    `;
+
+
+    // -----------------------------
+    // En attente de validation
+    // -----------------------------
+
+    if (!estAccepte) {
+
+      const attente = document.createElement("div");
+
+      attente.className =
+        "location-attente-message";
+
+      attente.textContent =
+        "⏳ En attente de validation par la famille";
+
+      carte.appendChild(attente);
+
+    }
+
+
+    // -----------------------------
+    // Location acceptée :
+    // bouton + formulaire restitution
+    // -----------------------------
+
+    if (estAccepte) {
+
+      const bouton =
+        document.createElement("button");
+
+      bouton.type = "button";
+
+      bouton.className =
+        "location-restituer-btn";
+
+      bouton.textContent =
+        "↩ Restituer l'instrument";
+
+
+      const formulaire =
+        document.createElement("div");
+
+      formulaire.className =
+        "location-retour-form";
+
+
+      const aujourdHui =
+        obtenirDateLocaleISO();
+
+
+      formulaire.innerHTML = `
+
+        <label>Date de retour</label>
+
+        <input
+          type="date"
+          class="location-date-retour"
+          value="${aujourdHui}"
+        >
+
+
+        <label>État au retour</label>
+
+        <select class="location-etat-retour">
+
+          <option value="">
+            -- Sélectionner --
+          </option>
+
+          <option value="Bon état">
+            Bon état
+          </option>
+
+          <option value="Usure normale">
+            Usure normale
+          </option>
+
+          <option value="Dégradation constatée">
+            Dégradation constatée
+          </option>
+
+        </select>
+
+
+        <label>Remarques</label>
+
+        <textarea
+          class="location-remarques-retour"
+          rows="3"
+          placeholder="Facultatif sauf en cas de dégradation"
+        ></textarea>
+
+
+        <button
+          type="button"
+          class="location-confirmer-retour">
+          Confirmer la restitution
+        </button>
+
+      `;
+
+
+      bouton.addEventListener("click", () => {
+
+        formulaire.classList.toggle("ouvert");
+
+        bouton.textContent =
+          formulaire.classList.contains("ouvert")
+            ? "Annuler"
+            : "↩ Restituer l'instrument";
+
+      });
+
+
+      const boutonConfirmer =
+        formulaire.querySelector(
+          ".location-confirmer-retour"
+        );
+
+
+      boutonConfirmer.addEventListener(
+        "click",
+        async () => {
+
+          const dateRetour =
+            formulaire
+              .querySelector(".location-date-retour")
+              .value;
+
+          const etatRetour =
+            formulaire
+              .querySelector(".location-etat-retour")
+              .value;
+
+          const remarquesRetour =
+            formulaire
+              .querySelector(".location-remarques-retour")
+              .value
+              .trim();
+
+
+          if (!dateRetour) {
+
+            alert(
+              "Veuillez indiquer la date de retour."
+            );
+
+            return;
+          }
+
+
+          if (!etatRetour) {
+
+            alert(
+              "Veuillez indiquer l'état de l'instrument."
+            );
+
+            return;
+          }
+
+
+          if (
+            etatRetour === "Dégradation constatée" &&
+            !remarquesRetour
+          ) {
+
+            alert(
+              "Merci d'indiquer la dégradation constatée."
+            );
+
+            return;
+          }
+
+
+          const confirmation = confirm(
+            "Confirmer la restitution de " +
+            location.instrument +
+            " pour " +
+            location.eleve +
+            " ?"
+          );
+
+          if (!confirmation) {
+            return;
+          }
+
+
+          await enregistrerRestitutionLocation(
+            location.numeroContrat,
+            dateRetour,
+            etatRetour,
+            remarquesRetour,
+            boutonConfirmer
+          );
+
+        }
+      );
+
+
+      carte.appendChild(bouton);
+      carte.appendChild(formulaire);
+
+    }
+
+
+    conteneur.appendChild(carte);
+
+  });
+}
+
+
+// -----------------------------
+// Enregistrement restitution
+// -----------------------------
+
+async function enregistrerRestitutionLocation(
+  numeroContrat,
+  dateRetour,
+  etatRetour,
+  remarquesRetour,
+  bouton
+) {
+
+  const profAffiche =
+    document.getElementById("selectProfGlobal").value;
+
+  const prof = profMap[profAffiche];
+
+
+  bouton.disabled = true;
+  bouton.textContent = "Enregistrement...";
+
+
+  try {
+
+    const response = await fetch(
+      LOCATION_API_URL,
+      {
+        method: "POST",
+
+        body: JSON.stringify({
+
+          action: "restituerInstrument",
+
+          numeroContrat: numeroContrat,
+
+          profName: prof,
+
+          dateRetour: dateRetour,
+
+          etatRetour: etatRetour,
+
+          remarquesRetour: remarquesRetour
+
+        })
+      }
+    );
+
+
+    const resultat =
+      await response.json();
+
+
+    if (!resultat.success) {
+
+      throw new Error(
+        resultat.error ||
+        "Erreur lors de la restitution."
+      );
+    }
+
+
+    let message =
+      "Restitution enregistrée avec succès.";
+
+
+    if (!resultat.attestationGeneree) {
+
+      message +=
+        "\n\nAttention : l'attestation PDF n'a pas pu être générée.";
+
+    }
+
+
+    if (!resultat.mailLoreneEnvoye) {
+
+      message +=
+        "\n\nAttention : le mail à Lorène n'a pas pu être envoyé.";
+
+    }
+
+
+    alert(message);
+
+
+    // Recharge la liste :
+    // la location restituée disparaît automatiquement.
+    await chargerLocationsEnCours();
+
+    // Recharge aussi le parc :
+    // l'instrument redevient disponible immédiatement.
+    await chargerParcLocation();
+
+
+  } catch (err) {
+
+    console.error(
+      "Erreur restitution instrument :",
+      err
+    );
+
+    alert(
+      "Une erreur est survenue lors de la restitution :\n" +
+      err.message
+    );
+
+
+    bouton.disabled = false;
+    bouton.textContent =
+      "Confirmer la restitution";
+
+  }
+}
+
+
+// -----------------------------
+// Date locale YYYY-MM-DD
+// -----------------------------
+
+function obtenirDateLocaleISO() {
+
+  const maintenant = new Date();
+
+  const annee =
+    maintenant.getFullYear();
+
+  const mois =
+    String(maintenant.getMonth() + 1)
+      .padStart(2, "0");
+
+  const jour =
+    String(maintenant.getDate())
+      .padStart(2, "0");
+
+  return `${annee}-${mois}-${jour}`;
+}
+
+
+// -----------------------------
+// Protection affichage HTML
+// -----------------------------
+
+function echapperHTMLLocation(valeur) {
+
+  return String(valeur || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+
+// Rend le chargement du suivi accessible
+// depuis afficherOngletLocation()
+window.chargerLocationsEnCours = chargerLocationsEnCours;
+
+
+
+
+
+
+
+
+
+
+
+
+// --- Bibliothèque de partitions ---
+
+let partitionsData = [];
+
+// Charger le catalogue depuis Google Sheets via Apps Script
+fetch("https://script.google.com/macros/s/AKfycbyfjh02cisfy8uqi2rF8ZQN73_73RB6jEBJbSe1xZeaoV7YBX6sY4Of4AlbIE80U2TYvQ/exec")
+  .then(res => res.json())
+  .then(data => {
+    partitionsData = data;
+    console.log("📚 Bibliothèque de partitions chargée :", partitionsData.length);
+  })
+  .catch(err => {
+    console.error("Erreur lors du chargement des partitions :", err);
+  });
+
+
+// Recherche avec affichage des résultats regroupés par morceau
+const searchInput = document.getElementById("searchPartition");
+const resultsDiv = document.getElementById("resultatsPartitions");
+
+searchInput.addEventListener("input", function() {
+
+  const search = this.value.toLowerCase().trim();
+
+  resultsDiv.innerHTML = "";
+
+  if (search.length < 2) return;
+
+
+  // Filtrer les partitions
+  const results = partitionsData.filter(p =>
+    p.artiste.toLowerCase().includes(search) ||
+    p.morceau.toLowerCase().includes(search) ||
+    p.fichier.toLowerCase().includes(search)
+  );
+
+
+  // Regrouper par artiste + morceau
+  const groupes = {};
+
+  results.forEach(p => {
+
+    const cle = p.artiste + "||" + p.morceau;
+
+    if (!groupes[cle]) {
+      groupes[cle] = {
+        artiste: p.artiste,
+        morceau: p.morceau,
+        fichiers: []
+      };
+    }
+
+    groupes[cle].fichiers.push(p);
+
+  });
+
+
+  // Trier les groupes par artiste puis par morceau
+  const groupesTries = Object.values(groupes).sort((a, b) => {
+
+    const artisteCompare = a.artiste.localeCompare(
+      b.artiste,
+      "fr",
+      { sensitivity: "base" }
+    );
+
+    if (artisteCompare !== 0) {
+      return artisteCompare;
+    }
+
+    return a.morceau.localeCompare(
+      b.morceau,
+      "fr",
+      { sensitivity: "base" }
+    );
+
+  });
+
+
+  // Affichage des groupes
+  groupesTries.forEach(groupe => {
+
+    const bloc = document.createElement("div");
+
+    bloc.style.marginBottom = "8px";
+    bloc.style.border = "1px solid #ddd";
+    bloc.style.borderRadius = "8px";
+    bloc.style.overflow = "hidden";
+    bloc.style.width = "100%";
+    bloc.style.boxSizing = "border-box";
+
+
+    // En-tête du morceau
+    const header = document.createElement("div");
+
+    header.style.padding = "10px 12px";
+    header.style.background = "#f7f7f7";
+    header.style.cursor = "pointer";
+    header.style.userSelect = "none";
+    header.style.width = "100%";
+    header.style.boxSizing = "border-box";
+
+
+    // Contenu de l'en-tête
+    const contenuHeader = document.createElement("div");
+
+    contenuHeader.style.display = "flex";
+    contenuHeader.style.alignItems = "center";
+    contenuHeader.style.gap = "8px";
+    contenuHeader.style.width = "100%";
+    contenuHeader.style.boxSizing = "border-box";
+
+
+    // Flèche
+    const fleche = document.createElement("span");
+
+    fleche.textContent = "▶";
+    fleche.style.fontSize = "11px";
+    fleche.style.width = "14px";
+    fleche.style.minWidth = "14px";
+
+
+    // Titre
+    const titre = document.createElement("div");
+
+titre.style.flex = "1";
+titre.style.minWidth = "0";
+
+const artiste = document.createElement("div");
+
+artiste.textContent = groupe.artiste;
+
+artiste.style.fontSize = "11px";
+artiste.style.fontWeight = "400";
+artiste.style.color = "#999";
+artiste.style.marginBottom = "2px";
+
+
+const morceau = document.createElement("div");
+
+let nomMorceau = groupe.morceau;
+
+const prefixeArtiste = groupe.artiste + " - ";
+
+if (nomMorceau.startsWith(prefixeArtiste)) {
+  nomMorceau = nomMorceau.substring(prefixeArtiste.length);
+}
+
+morceau.textContent = nomMorceau;
+
+morceau.style.fontSize = "15px";
+morceau.style.fontWeight = "500";
+morceau.style.lineHeight = "1.35";
+morceau.style.whiteSpace = "normal";
+morceau.style.wordWrap = "break-word";
+
+
+titre.appendChild(artiste);
+titre.appendChild(morceau);
+
+
+    // Nombre de partitions
+    const nombre = document.createElement("span");
+
+    nombre.textContent =
+      groupe.fichiers.length +
+      (groupe.fichiers.length > 1 ? " partitions" : " partition");
+
+    nombre.style.fontSize = "12px";
+    nombre.style.color = "#777";
+    nombre.style.whiteSpace = "nowrap";
+    nombre.style.flex = "0 0 auto";
+
+
+    contenuHeader.appendChild(fleche);
+    contenuHeader.appendChild(titre);
+    contenuHeader.appendChild(nombre);
+
+    header.appendChild(contenuHeader);
+
+
+    // Contenu des fichiers
+    const contenu = document.createElement("div");
+
+    contenu.style.display = "none";
+    contenu.style.padding = "6px 10px 8px 25px";
+    contenu.style.background = "#fff";
+    contenu.style.width = "100%";
+    contenu.style.boxSizing = "border-box";
+
+
+    // Liste des fichiers
+    groupe.fichiers.forEach(p => {
+
+      // URL Dropbox originale pour Voir
+      const voirUrl = p.url.replace("?dl=1", "?raw=1");
+
+
+      // URL directe pour Télécharger
+      const dlUrl = p.url
+        .replace("www.dropbox.com", "dl.dropboxusercontent.com")
+        .replace("?dl=0", "");
+
+
+      // Ligne du fichier
+      const ligne = document.createElement("div");
+
+      ligne.style.display = "flex";
+      ligne.style.alignItems = "center";
+      ligne.style.gap = "6px";
+      ligne.style.padding = "5px 0";
+      ligne.style.width = "100%";
+      ligne.style.boxSizing = "border-box";
+
+
+     // Nom du fichier
+const nom = document.createElement("span");
+
+let nomFichier = p.fichier;
+
+// Retirer le titre du morceau du début du nom du fichier
+const prefixe = groupe.morceau + " - ";
+
+if (nomFichier.startsWith(prefixe)) {
+  nomFichier = nomFichier.substring(prefixe.length);
+}
+
+nom.textContent = "📄 " + nomFichier;
+
+// Permet au nom de prendre l'espace disponible
+// sans repousser les boutons hors de l'écran
+nom.style.flex = "1 1 auto";
+nom.style.minWidth = "0";
+nom.style.maxWidth = "100%";
+nom.style.overflow = "visible";
+nom.style.whiteSpace = "normal";
+nom.style.wordWrap = "break-word";
+
+
+      // Bouton Voir
+      const btnVoir = document.createElement("button");
+
+     btnVoir.innerHTML = `
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+    <circle cx="12" cy="12" r="2.5"/>
+  </svg>
+  
+`;
+
+      // Le bouton ne peut pas être compressé
+      btnVoir.style.flex = "0 0 auto";
+      btnVoir.style.width = "36px";
+      btnVoir.style.minWidth = "36px";
+      btnVoir.style.height = "32px";
+      btnVoir.style.padding = "4px";
+
+
+      btnVoir.addEventListener("click", (event) => {
+
+  event.stopPropagation();
+
+  const bibliotheque = document.getElementById("bibliothequePartitions");
+  const lecteur = document.getElementById("lecteurPartition");
+  const titreLecteur = document.getElementById("titreLecteurPartition");
+  const dropboxViewer = document.getElementById("dropboxViewer");
+
+  bibliotheque.style.display = "none";
+  lecteur.style.display = "block";
+
+  titreLecteur.textContent = nomFichier;
+
+  // Vider le lecteur précédent
+  dropboxViewer.innerHTML = "";
+
+  // Afficher le PDF sélectionné
+  Dropbox.embed(
+    {
+      link: p.url
+    },
+    dropboxViewer
+  );
+
+});
+
+
+      // Lien invisible pour le téléchargement
+      const a = document.createElement("a");
+
+      a.href = dlUrl;
+      a.download = p.fichier;
+      a.style.display = "none";
+
+
+     // Bouton Télécharger
+const btnTelecharger = document.createElement("button");
+
+btnTelecharger.innerHTML = `
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M12 3v12"/>
+    <path d="m7 10 5 5 5-5"/>
+    <path d="M5 21h14"/>
+  </svg>
+  
+`;
+
+btnTelecharger.title = "Télécharger la partition";
+
+      // Le bouton ne peut pas être compressé
+      btnTelecharger.style.flex = "0 0 auto";
+      btnTelecharger.style.width = "36px";
+      btnTelecharger.style.minWidth = "36px";
+      btnTelecharger.style.height = "32px";
+      btnTelecharger.style.padding = "4px";
+
+
+      btnTelecharger.addEventListener("click", (event) => {
+
+        event.stopPropagation();
+
+        document.body.appendChild(a);
+
+        a.click();
+
+        document.body.removeChild(a);
+
+      });
+
+
+      ligne.appendChild(nom);
+      ligne.appendChild(btnVoir);
+      ligne.appendChild(btnTelecharger);
+
+      contenu.appendChild(ligne);
+
+    });
+
+
+    // Ajouter les éléments au bloc
+    bloc.appendChild(header);
+    bloc.appendChild(contenu);
+
+
+    // Ouvrir / fermer le morceau
+    header.addEventListener("click", () => {
+
+      const ouvert = contenu.style.display !== "none";
+
+      contenu.style.display = ouvert ? "none" : "block";
+
+      fleche.textContent = ouvert ? "▶" : "▼";
+
+    });
+
+
+    resultsDiv.appendChild(bloc);
+
+
+    // Si un seul morceau correspond à la recherche,
+    // on l'ouvre automatiquement
+    if (groupesTries.length === 1) {
+
+      contenu.style.display = "block";
+      fleche.textContent = "▼";
+
+    }
+
+  });
+
+});
+
+
+
+document.getElementById("retourBibliotheque").addEventListener("click", () => {
+
+  const bibliotheque = document.getElementById("bibliothequePartitions");
+  const lecteur = document.getElementById("lecteurPartition");
+
+  lecteur.style.display = "none";
+  bibliotheque.style.display = "block";
+
+});
+
+
+
+
+
+
 }); // <-- fin DOMContentLoaded
+
+
+
+
+
+function toggleMenuAdmin() {
+  const submenu = document.getElementById("adminSubmenu");
+  const arrow = document.getElementById("adminArrow");
+
+  const ouvert = submenu.style.display === "block";
+
+  submenu.style.display = ouvert ? "none" : "block";
+  arrow.textContent = ouvert ? "▾" : "▴";
+}
+
+
+
+function afficherOngletLocation(onglet, bouton) {
+
+  const nouvelle =
+    document.getElementById("locationNouvelle");
+
+  const suivi =
+    document.getElementById("locationSuivi");
+
+
+  nouvelle.style.display =
+    onglet === "nouvelle"
+      ? "block"
+      : "none";
+
+  suivi.style.display =
+    onglet === "suivi"
+      ? "block"
+      : "none";
+
+
+  document
+    .querySelectorAll(".location-tab")
+    .forEach(tab => {
+      tab.classList.remove("active");
+    });
+
+
+  bouton.classList.add("active");
+
+
+  // Charge les locations uniquement
+  // lorsque le professeur ouvre l'onglet Suivi.
+  if (onglet === "suivi") {
+    chargerLocationsEnCours();
+  }
+}
+
+
+
 </script>
 
 </body>
