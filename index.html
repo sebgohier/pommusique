@@ -6162,10 +6162,7 @@ titre.appendChild(morceau);
     groupe.fichiers.forEach(p => {
 
       // URL Dropbox originale pour Voir
-      const urlVoir = new URL(p.url);
-urlVoir.searchParams.delete("dl");
-urlVoir.searchParams.set("raw", "1");
-const voirUrl = urlVoir.toString();
+      const voirUrl = p.url.replace("?dl=1", "?raw=1");
 
 
       // URL directe pour Télécharger
@@ -6241,13 +6238,6 @@ nom.style.wordWrap = "break-word";
 
   event.stopPropagation();
 
-  // Sur smartphone : ouvrir directement le PDF
-  if (window.matchMedia("(max-width: 768px)").matches) {
-    window.open(voirUrl, "_blank");
-    return;
-  }
-
-  // Sur ordinateur : conserver le lecteur Dropbox actuel
   const bibliotheque = document.getElementById("bibliothequePartitions");
   const lecteur = document.getElementById("lecteurPartition");
   const titreLecteur = document.getElementById("titreLecteurPartition");
@@ -6258,8 +6248,10 @@ nom.style.wordWrap = "break-word";
 
   titreLecteur.textContent = nomFichier;
 
+  // Vider le lecteur précédent
   dropboxViewer.innerHTML = "";
 
+  // Afficher le PDF sélectionné
   Dropbox.embed(
     {
       link: p.url
