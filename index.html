@@ -6234,10 +6234,17 @@ nom.style.wordWrap = "break-word";
       btnVoir.style.padding = "4px";
 
 
-      btnVoir.addEventListener("click", (event) => {
+  btnVoir.addEventListener("click", (event) => {
 
   event.stopPropagation();
 
+  // Sur smartphone : ouvrir directement le PDF
+  if (window.matchMedia("(max-width: 768px)").matches) {
+    window.open(voirUrl, "_blank");
+    return;
+  }
+
+  // Sur ordinateur : conserver le lecteur Dropbox actuel
   const bibliotheque = document.getElementById("bibliothequePartitions");
   const lecteur = document.getElementById("lecteurPartition");
   const titreLecteur = document.getElementById("titreLecteurPartition");
@@ -6248,10 +6255,8 @@ nom.style.wordWrap = "break-word";
 
   titreLecteur.textContent = nomFichier;
 
-  // Vider le lecteur précédent
   dropboxViewer.innerHTML = "";
 
-  // Afficher le PDF sélectionné
   Dropbox.embed(
     {
       link: p.url
