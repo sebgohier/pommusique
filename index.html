@@ -2955,43 +2955,59 @@ body.dark-theme .location-tab.active {
 
 
 
+
 <!-- Section Bibliothèque de partitions -->
 
 <section id="bibliothequePartitions" class="section" style="display:none;">
 
-  <div class="location-card" style="
-    text-align:center;
-    padding:40px 25px;
-    margin-top:20px;
+  <div style="
+    padding:15px;
+    margin-top:15px;
   ">
-
-    <div style="
-      font-size:42px;
-      margin-bottom:15px;
-    ">
-      📚
-    </div>
 
     <div style="
       font-size:22px;
       font-weight:700;
-      margin-bottom:10px;
+      margin-bottom:15px;
     ">
-      Bibliothèque de partitions
+      📚 Bibliothèque de partitions
     </div>
 
-    <div style="
-      font-size:15px;
+    <input
+      type="text"
+      id="searchPartition"
+      placeholder="Chargement du catalogue..."
+      disabled
+      style="
+        width:100%;
+        box-sizing:border-box;
+        padding:12px;
+        border:1px solid #ddd;
+        border-radius:8px;
+        font-size:16px;
+        margin-bottom:10px;
+        background:#f5f5f5;
+      "
+    >
+
+    <!-- Statut du chargement -->
+
+    <div id="statutBibliotheque" style="
+      font-size:13px;
       color:#777;
-      line-height:1.5;
+      margin-bottom:12px;
     ">
-      Cette rubrique est actuellement en construction.<br>
-      La bibliothèque de partitions sera bientôt disponible.
+      ⏳ Chargement de la bibliothèque...
     </div>
+
+    <!-- Résultats de recherche -->
+
+    <div id="resultatsPartitions"></div>
 
   </div>
 
 </section>
+
 
 
 
@@ -5924,24 +5940,53 @@ window.chargerLocationsEnCours = chargerLocationsEnCours;
 
 
 // --- Bibliothèque de partitions ---
-
 let partitionsData = [];
 
-// Charger le catalogue depuis Google Sheets via Apps Script
+const searchInput = document.getElementById("searchPartition");
+const statutBibliotheque = document.getElementById("statutBibliotheque");
+
+searchInput.disabled = true;
+
 fetch("https://script.google.com/macros/s/AKfycbyfjh02cisfy8uqi2rF8ZQN73_73RB6jEBJbSe1xZeaoV7YBX6sY4Of4AlbIE80U2TYvQ/exec")
-  .then(res => res.json())
+  .then(res => {
+    if (!res.ok) throw new Error("Erreur HTTP : " + res.status);
+    return res.json();
+  })
   .then(data => {
+    if (!Array.isArray(data)) throw new Error("Format de catalogue invalide");
+
     partitionsData = data;
+
     console.log("📚 Bibliothèque de partitions chargée :", partitionsData.length);
+
+    searchInput.disabled = false;
+    searchInput.placeholder = "Rechercher un artiste ou un morceau...";
+
+    statutBibliotheque.textContent =
+      "✓ Bibliothèque prête – " +
+      partitionsData.length.toLocaleString("fr-FR") +
+      " partitions disponibles";
+
+    statutBibliotheque.style.color = "#26834a";
   })
   .catch(err => {
     console.error("Erreur lors du chargement des partitions :", err);
+
+    statutBibliotheque.textContent =
+      "⚠ Impossible de charger la bibliothèque. Veuillez réessayer.";
+
+    statutBibliotheque.style.color = "#c0392b";
+    searchInput.placeholder = "Bibliothèque indisponible";
   });
+
+const resultsDiv = document.getElementById("resultatsPartitions");
+
+
+
 
 
 // Recherche avec affichage des résultats regroupés par morceau
-const searchInput = document.getElementById("searchPartition");
-const resultsDiv = document.getElementById("resultatsPartitions");
+
 
 searchInput.addEventListener("input", function() {
 
@@ -5952,12 +5997,11 @@ searchInput.addEventListener("input", function() {
   if (search.length < 2) return;
 
 
-  // Filtrer les partitions
   const results = partitionsData.filter(p =>
-    p.artiste.toLowerCase().includes(search) ||
-    p.morceau.toLowerCase().includes(search) ||
-    p.fichier.toLowerCase().includes(search)
-  );
+  String(p.artiste || "").toLowerCase().includes(search) ||
+  String(p.morceau || "").toLowerCase().includes(search) ||
+  String(p.fichier || "").toLowerCase().includes(search)
+);
 
 
   // Regrouper par artiste + morceau
