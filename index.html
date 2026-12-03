@@ -6162,7 +6162,10 @@ titre.appendChild(morceau);
     groupe.fichiers.forEach(p => {
 
       // URL Dropbox originale pour Voir
-      const voirUrl = p.url.replace("?dl=1", "?raw=1");
+      const urlVoir = new URL(p.url);
+urlVoir.searchParams.delete("dl");
+urlVoir.searchParams.set("raw", "1");
+const voirUrl = urlVoir.toString();
 
 
       // URL directe pour Télécharger
