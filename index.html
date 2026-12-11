@@ -8,17 +8,9 @@
 <title>Interface Professeur - POM Musique</title>
 
 
-<script
-  type="text/javascript"
-  src="https://www.dropbox.com/static/api/2/dropins.js"
-  id="dropboxjs"
-  data-app-key="kln6y6xzac0i1fu">
-</script>
 
 
-
-
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src https://raw.githubusercontent.com 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.dropbox.com; frame-src https://www.dropbox.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src https://raw.githubusercontent.com 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; frame-src 'self';">
 
   <!-- Lien vers le manifest PWA -->
   <link rel="manifest" href="manifest.json">
@@ -1779,16 +1771,17 @@ select {
 /* Boutons */
 
 #resultatsPartitions button {
-  border: 1px solid #e6c64a;
+  border: none;
   border-radius: 6px;
-  background: #fdf7dc;
+  background: #ffb629;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 #resultatsPartitions button:hover {
-  background: #f7edb8;
-  border-color: #d8b92f;
+  background: #f39c12;
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 #resultatsPartitions button:active {
@@ -2269,9 +2262,7 @@ body.dark-theme .location-tab.active {
     🎤 <span>Évènements</span>
   </div>
 
-  <div class="menu-item" onclick="showSection('bibliothequePartitions')">
-    📚 <span>Bibliothèque de partitions</span>
-  </div>
+
 
   <!-- Suivi administratif -->
   <div class="menu-item" onclick="toggleMenuAdmin()">
@@ -2761,21 +2752,119 @@ body.dark-theme .location-tab.active {
 
 
 
- <!-- Section Partitions -->
+<!-- Section Partitions -->
 
 <section id="partitions" class="section" style="display:none;">
-  <h2>🎼 Partitions concert de fin d'année</h2>
 
-  <!-- Filtre année -->
-  <div class="filters" style="margin:10px 0 20px 0; display:flex; gap:10px; flex-wrap:wrap;">
-    <select id="annee-filter" style="width:150px; padding:5px 8px; border-radius:6px; border:1px solid #ccc; font-size:14px;">
-      <option value="">Choisir une année</option>
-    </select>
+  <h2>🎼 Partitions</h2>
+
+<!-- Choix du catalogue -->
+<div id="choixCatalogue" style="
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:15px 0 20px 0;
+">
+
+  <button id="btnCatalogueConcerts" onclick="ouvrirCatalogue('concerts')" style="
+    padding:12px 18px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    background:#fff;
+    cursor:pointer;
+    font-size:15px;
+  ">
+    🎼 Concerts de fin d'année
+  </button>
+
+  <button id="btnCatalogueBibliotheque" onclick="ouvrirCatalogue('bibliotheque')" style="
+    padding:12px 18px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    background:#fff;
+    cursor:pointer;
+    font-size:15px;
+  ">
+    📚 Bibliothèque
+  </button>
+
+</div>
+
+  <!-- Catalogue concerts -->
+  <div id="catalogueConcerts" style="display:none;">
+
+    <div class="filters" style="margin:10px 0 20px 0; display:flex; gap:10px; flex-wrap:wrap;">
+      <select id="annee-filter" style="width:150px; padding:5px 8px; border-radius:6px; border:1px solid #ccc; font-size:14px;">
+        <option value="">Choisir une année</option>
+      </select>
+    </div>
+
+    <div id="partitions-container" class="partitions-container"></div>
+
   </div>
 
-  <!-- Les cartes des morceaux seront générées automatiquement -->
-  <div id="partitions-container" class="partitions-container"></div>
+  <!-- Catalogue bibliothèque -->
+  <div id="catalogueBibliotheque" style="display:none;">
 
+    <div style="padding:15px 0;">
+
+      <select id="instrumentFilter" style="
+        width:100%;
+        box-sizing:border-box;
+        padding:12px;
+        border:1px solid #ddd;
+        border-radius:8px;
+        font-size:16px;
+        margin-bottom:10px;
+      ">
+        <option value="">Choisir un instrument</option>
+<option value="Indifférent">Indifférent</option>
+<option value="Guitare">Guitare</option>
+<option value="Basse">Basse</option>
+<option value="Batterie">Batterie</option>
+<option value="Piano / Clavier">Piano / Clavier</option>
+<option value="Saxophone">Saxophone</option>
+<option value="Trompette">Trompette</option>
+<option value="Flûte">Flûte</option>
+<option value="Autres instruments à vent">Autres instruments à vent</option>
+<option value="Chant">Chant</option>
+<option value="Chœurs">Chœurs</option>
+<option value="Cordes">Cordes</option>
+<option value="Non identifié">Non identifié</option>
+      </select>
+
+      <input
+        type="text"
+        id="searchPartition"
+        placeholder="Rechercher un artiste ou un morceau..."
+        disabled
+        style="
+          width:100%;
+          box-sizing:border-box;
+          padding:12px;
+          border:1px solid #ddd;
+          border-radius:8px;
+          font-size:16px;
+          margin-bottom:10px;
+          background:#f5f5f5;
+        "
+      >
+
+      <div id="statutBibliotheque" style="
+        font-size:13px;
+        color:#777;
+        margin-bottom:12px;
+      ">
+        Sélectionnez un instrument.
+      </div>
+
+      <div id="resultatsPartitions"></div>
+
+    </div>
+
+  </div>
+
+</section>
 </section>
 
 
@@ -2950,134 +3039,6 @@ body.dark-theme .location-tab.active {
   <!-- Container des événements passés (scroll horizontal, effet éventail) -->
   <div id="past-events" class="past-events"></div>
 </section>
-
-
-
-
-
-
-<!-- Section Bibliothèque de partitions -->
-
-<section id="bibliothequePartitions" class="section" style="display:none;">
-
-  <div style="
-    padding:15px;
-    margin-top:15px;
-  ">
-
-    <div style="
-      font-size:22px;
-      font-weight:700;
-      margin-bottom:15px;
-    ">
-      📚 Bibliothèque de partitions
-    </div>
-
-    <input
-      type="text"
-      id="searchPartition"
-      placeholder="Chargement du catalogue..."
-      disabled
-      style="
-        width:100%;
-        box-sizing:border-box;
-        padding:12px;
-        border:1px solid #ddd;
-        border-radius:8px;
-        font-size:16px;
-        margin-bottom:10px;
-        background:#f5f5f5;
-      "
-    >
-
-    <!-- Statut du chargement -->
-
-    <div id="statutBibliotheque" style="
-      font-size:13px;
-      color:#777;
-      margin-bottom:12px;
-    ">
-      ⏳ Chargement de la bibliothèque...
-    </div>
-
-    <!-- Résultats de recherche -->
-
-    <div id="resultatsPartitions"></div>
-
-  </div>
-
-</section>
-
-
-
-
-
-
-
-
-
-<!-- Section Lecteur PDF -->
-
-<section id="lecteurPartition" class="section" style="display:none;">
-
-  <div style="
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:15px;
-  ">
-
-    <button
-      id="retourBibliotheque"
-      style="
-        padding:7px 12px;
-        border:1px solid #ddd;
-        border-radius:6px;
-        background:#fff;
-        cursor:pointer;
-        font-size:14px;
-      "
-    >
-      ← Retour
-    </button>
-
-    <div id="titreLecteurPartition" style="
-      font-size:15px;
-      font-weight:500;
-      min-width:0;
-      overflow:hidden;
-      text-overflow:ellipsis;
-      white-space:nowrap;
-    ">
-    </div>
-
-  </div>
-
-
-  <div style="
-    width:100%;
-    height:calc(100vh - 120px);
-    min-height:500px;
-    border:1px solid #ddd;
-    border-radius:8px;
-    overflow:hidden;
-    background:#f5f5f5;
-  ">
-
- <div
-  id="dropboxViewer"
-  style="
-    width:100%;
-    height:100%;
-  ">
-</div>
-
-  </div>
-
-</section>
-
-
-
 
 
 
@@ -4122,28 +4083,25 @@ function toggleSection(button, type) {
 
 
 
-
-
-console.log("🔥 SCRIPT PARTITIONS CHARGÉ");
-
 const API_URL = "https://script.google.com/macros/s/AKfycbwaipv0ZrtbTAsEU6BXB809I7lmaVug_g_i4ypFfD2Fuagkv2oPApos72TKBSGLZCNUfg/exec";
 
 let allPartitions = [];
+let partitionsLoaded = false;
+
+
 
 function initPartitions() {
+  if (partitionsLoaded) return;
 
-  console.log("🔥 INIT PARTITIONS OK");
-
+  
   fetch(API_URL)
     .then(res => res.json())
     .then(data => {
-
       allPartitions = data;
+      partitionsLoaded = true;
 
-      console.log("🔥 DATA OK :", data);
-
+     
       const select = document.getElementById("annee-filter");
-
       const annees = [...new Set(data.map(d => d.ANNEE))];
 
       select.innerHTML = `<option value="">Choisir une année</option>`;
@@ -4156,10 +4114,46 @@ function initPartitions() {
       });
 
       select.addEventListener("change", renderPartitions);
-
     })
     .catch(err => console.error("❌ FETCH ERROR :", err));
 }
+
+
+
+function ouvrirCatalogue(type) {
+
+  document.getElementById("catalogueConcerts").style.display =
+    type === "concerts" ? "block" : "none";
+
+  document.getElementById("catalogueBibliotheque").style.display =
+    type === "bibliotheque" ? "block" : "none";
+
+  // Mise en évidence du bouton sélectionné
+  document.getElementById("btnCatalogueConcerts").style.background =
+    type === "concerts" ? "#dceeff" : "#fff";
+
+  document.getElementById("btnCatalogueBibliotheque").style.background =
+    type === "bibliotheque" ? "#dceeff" : "#fff";
+
+  document.getElementById("btnCatalogueConcerts").style.borderColor =
+    type === "concerts" ? "#3984c6" : "#ccc";
+
+  document.getElementById("btnCatalogueBibliotheque").style.borderColor =
+    type === "bibliotheque" ? "#3984c6" : "#ccc";
+
+  if (type === "concerts") {
+document.getElementById("annee-filter").innerHTML =
+  '<option value="">⏳ Chargement des années...</option>';
+
+    initPartitions();
+  }
+}
+
+window.ouvrirCatalogue = ouvrirCatalogue;
+
+
+
+
 
 function renderPartitions() {
 
@@ -4235,7 +4229,6 @@ function renderPartitions() {
   });
 }
 
-initPartitions();
 
 
 
@@ -5937,47 +5930,74 @@ window.chargerLocationsEnCours = chargerLocationsEnCours;
 
 
 
-
-
 // --- Bibliothèque de partitions ---
 let partitionsData = [];
+let bibliothequeLoaded = false;
 
 const searchInput = document.getElementById("searchPartition");
 const statutBibliotheque = document.getElementById("statutBibliotheque");
+const instrumentFilter = document.getElementById("instrumentFilter");
 
 searchInput.disabled = true;
 
-fetch("https://script.google.com/macros/s/AKfycbyfjh02cisfy8uqi2rF8ZQN73_73RB6jEBJbSe1xZeaoV7YBX6sY4Of4AlbIE80U2TYvQ/exec")
-  .then(res => {
-    if (!res.ok) throw new Error("Erreur HTTP : " + res.status);
-    return res.json();
-  })
-  .then(data => {
-    if (!Array.isArray(data)) throw new Error("Format de catalogue invalide");
 
-    partitionsData = data;
 
-    console.log("📚 Bibliothèque de partitions chargée :", partitionsData.length);
 
-    searchInput.disabled = false;
-    searchInput.placeholder = "Rechercher un artiste ou un morceau...";
+function initBibliotheque() {
 
-    statutBibliotheque.textContent =
-      "✓ Bibliothèque prête – " +
-      partitionsData.length.toLocaleString("fr-FR") +
-      " partitions disponibles";
+  if (bibliothequeLoaded) return;
 
-    statutBibliotheque.style.color = "#26834a";
-  })
-  .catch(err => {
-    console.error("Erreur lors du chargement des partitions :", err);
+  statutBibliotheque.textContent = "⏳ Chargement de la bibliothèque...";
+  statutBibliotheque.style.color = "#777";
 
-    statutBibliotheque.textContent =
-      "⚠ Impossible de charger la bibliothèque. Veuillez réessayer.";
+  fetch("https://script.google.com/macros/s/AKfycbwobHj_ojcETUUQbFQ7pxojq7M9W-TKTC5-3EaVNH9LA7JuNJ4Dv-whSC27GCKouXokug/exec")
+    .then(res => {
+      if (!res.ok) throw new Error("Erreur HTTP : " + res.status);
+      return res.json();
+    })
+    .then(data => {
+      if (!Array.isArray(data)) throw new Error("Format de catalogue invalide");
 
-    statutBibliotheque.style.color = "#c0392b";
-    searchInput.placeholder = "Bibliothèque indisponible";
-  });
+      partitionsData = data;
+      bibliothequeLoaded = true;
+
+      console.log("📚 Bibliothèque de partitions chargée :", partitionsData.length);
+
+
+      searchInput.disabled = false;
+      searchInput.placeholder = "Rechercher un artiste ou un morceau...";
+
+      statutBibliotheque.textContent =
+        "✓ Bibliothèque prête – " +
+        partitionsData.length.toLocaleString("fr-FR") +
+        " partitions disponibles";
+
+      statutBibliotheque.style.color = "#26834a";
+    })
+    .catch(err => {
+      console.error("Erreur lors du chargement des partitions :", err);
+
+      statutBibliotheque.textContent =
+        "⚠ Impossible de charger la bibliothèque. Veuillez réessayer.";
+
+      statutBibliotheque.style.color = "#c0392b";
+      searchInput.placeholder = "Bibliothèque indisponible";
+    });
+}
+
+window.initBibliotheque = initBibliotheque;
+
+
+instrumentFilter.addEventListener("change", function() {
+
+  if (!this.value) return;
+
+  initBibliotheque();
+
+  searchInput.dispatchEvent(new Event("input"));
+
+});
+
 
 const resultsDiv = document.getElementById("resultatsPartitions");
 
@@ -5997,11 +6017,27 @@ searchInput.addEventListener("input", function() {
   if (search.length < 2) return;
 
 
-  const results = partitionsData.filter(p =>
-  String(p.artiste || "").toLowerCase().includes(search) ||
-  String(p.morceau || "").toLowerCase().includes(search) ||
-  String(p.fichier || "").toLowerCase().includes(search)
-);
+const instrumentChoisi = instrumentFilter.value.toLowerCase();
+
+const results = partitionsData.filter(p => {
+
+  const instrumentPartition = String(p.instrument || "")
+    .trim()
+    .toLowerCase();
+
+  const correspondInstrument =
+    instrumentChoisi === "indifférent" ||
+    instrumentPartition === instrumentChoisi ||
+    instrumentPartition === "non identifié";
+
+  const correspondRecherche =
+    String(p.artiste || "").toLowerCase().includes(search) ||
+    String(p.morceau || "").toLowerCase().includes(search) ||
+    String(p.fichier || "").toLowerCase().includes(search);
+
+  return correspondInstrument && correspondRecherche;
+
+});
 
 
   // Regrouper par artiste + morceau
@@ -6159,168 +6195,62 @@ titre.appendChild(morceau);
 
 
     // Liste des fichiers
-    groupe.fichiers.forEach(p => {
+ groupe.fichiers.forEach(p => {
 
-      // URL Dropbox originale pour Voir
-      const voirUrl = p.url.replace("?dl=1", "?raw=1");
+  // Ligne du fichier
+  const ligne = document.createElement("div");
+ligne.className = "fichier";
 
+  ligne.style.display = "flex";
+  ligne.style.alignItems = "center";
+  ligne.style.gap = "6px";
+  ligne.style.padding = "5px 0";
+  ligne.style.width = "100%";
+  ligne.style.boxSizing = "border-box";
 
-      // URL directe pour Télécharger
-      const dlUrl = p.url
-        .replace("www.dropbox.com", "dl.dropboxusercontent.com")
-        .replace("?dl=0", "");
+  // Nom du fichier
+  const nom = document.createElement("span");
 
+  let nomFichier = p.fichier;
 
-      // Ligne du fichier
-      const ligne = document.createElement("div");
+  const prefixe = groupe.morceau + " - ";
 
-      ligne.style.display = "flex";
-      ligne.style.alignItems = "center";
-      ligne.style.gap = "6px";
-      ligne.style.padding = "5px 0";
-      ligne.style.width = "100%";
-      ligne.style.boxSizing = "border-box";
+  if (nomFichier.startsWith(prefixe)) {
+    nomFichier = nomFichier.substring(prefixe.length);
+  }
 
+  nom.textContent = "📄 " + nomFichier;
 
-     // Nom du fichier
-const nom = document.createElement("span");
+  nom.style.flex = "1 1 auto";
+  nom.style.minWidth = "0";
+  nom.style.maxWidth = "100%";
+  nom.style.overflow = "visible";
+  nom.style.whiteSpace = "normal";
+  nom.style.wordWrap = "break-word";
 
-let nomFichier = p.fichier;
+  // Bouton Voir / Télécharger
+  const btnVoir = document.createElement("button");
 
-// Retirer le titre du morceau du début du nom du fichier
-const prefixe = groupe.morceau + " - ";
+  btnVoir.textContent = "Voir / Télécharger";
 
-if (nomFichier.startsWith(prefixe)) {
-  nomFichier = nomFichier.substring(prefixe.length);
-}
-
-nom.textContent = "📄 " + nomFichier;
-
-// Permet au nom de prendre l'espace disponible
-// sans repousser les boutons hors de l'écran
-nom.style.flex = "1 1 auto";
-nom.style.minWidth = "0";
-nom.style.maxWidth = "100%";
-nom.style.overflow = "visible";
-nom.style.whiteSpace = "normal";
-nom.style.wordWrap = "break-word";
-
-
-      // Bouton Voir
-      const btnVoir = document.createElement("button");
-
-     btnVoir.innerHTML = `
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  >
-    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
-    <circle cx="12" cy="12" r="2.5"/>
-  </svg>
-  
-`;
-
-      // Le bouton ne peut pas être compressé
-      btnVoir.style.flex = "0 0 auto";
-      btnVoir.style.width = "36px";
-      btnVoir.style.minWidth = "36px";
-      btnVoir.style.height = "32px";
-      btnVoir.style.padding = "4px";
-
+  btnVoir.style.flex = "0 0 auto";
+  btnVoir.style.padding = "6px 10px";
+  btnVoir.style.whiteSpace = "nowrap";
 
   btnVoir.addEventListener("click", (event) => {
 
-  event.stopPropagation();
+    event.stopPropagation();
 
-  const bibliotheque = document.getElementById("bibliothequePartitions");
-  const lecteur = document.getElementById("lecteurPartition");
-  const titreLecteur = document.getElementById("titreLecteurPartition");
-  const dropboxViewer = document.getElementById("dropboxViewer");
+    window.open(p.url, "_blank");
 
-  bibliotheque.style.display = "none";
-  lecteur.style.display = "block";
+  });
 
-  titreLecteur.textContent = nomFichier;
+  ligne.appendChild(nom);
+  ligne.appendChild(btnVoir);
 
-  // Vider le lecteur précédent
-  dropboxViewer.innerHTML = "";
-
-  // Afficher le PDF sélectionné
-  Dropbox.embed(
-    {
-      link: p.url
-    },
-    dropboxViewer
-  );
+  contenu.appendChild(ligne);
 
 });
-
-
-      // Lien invisible pour le téléchargement
-      const a = document.createElement("a");
-
-      a.href = dlUrl;
-      a.download = p.fichier;
-      a.style.display = "none";
-
-
-     // Bouton Télécharger
-const btnTelecharger = document.createElement("button");
-
-btnTelecharger.innerHTML = `
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  >
-    <path d="M12 3v12"/>
-    <path d="m7 10 5 5 5-5"/>
-    <path d="M5 21h14"/>
-  </svg>
-  
-`;
-
-btnTelecharger.title = "Télécharger la partition";
-
-      // Le bouton ne peut pas être compressé
-      btnTelecharger.style.flex = "0 0 auto";
-      btnTelecharger.style.width = "36px";
-      btnTelecharger.style.minWidth = "36px";
-      btnTelecharger.style.height = "32px";
-      btnTelecharger.style.padding = "4px";
-
-
-      btnTelecharger.addEventListener("click", (event) => {
-
-        event.stopPropagation();
-
-        document.body.appendChild(a);
-
-        a.click();
-
-        document.body.removeChild(a);
-
-      });
-
-
-      ligne.appendChild(nom);
-      ligne.appendChild(btnVoir);
-      ligne.appendChild(btnTelecharger);
-
-      contenu.appendChild(ligne);
-
-    });
 
 
     // Ajouter les éléments au bloc
